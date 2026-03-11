@@ -1,0 +1,105 @@
+﻿@model InterfishAdmin.Web.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<section class="admin-page py-4">
+    <div class="container">
+        <div class="admin-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+            <div>
+                <h1 class="admin-page-title mb-1">Order Details</h1>
+                <p class="text-muted mb-0">Detailed overview of the selected customer order.</p>
+            </div>
+
+            <div>
+                <a asp-controller="Order" asp-action="Index" class="btn btn-outline-secondary admin-action-btn">
+                    Back to Orders
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="admin-card p-4">
+                    <h4 class="fw-bold mb-3">Customer Information</h4>
+
+                    <div class="admin-info-row">
+                        <span class="admin-info-label">Order ID</span>
+                        <span class="admin-info-value">@Model.Id</span>
+                    </div>
+
+                    <div class="admin-info-row">
+                        <span class="admin-info-label">Email</span>
+                        <span class="admin-info-value">@Model.Owner.UserName</span>
+                    </div>
+
+                    <div class="admin-info-row">
+                        <span class="admin-info-label">First Name</span>
+                        <span class="admin-info-value">@Model.Owner.FirstName</span>
+                    </div>
+
+                    <div class="admin-info-row">
+                        <span class="admin-info-label">Last Name</span>
+                        <span class="admin-info-value">@Model.Owner.LastName</span>
+                    </div>
+
+                    <div class="admin-info-row">
+                        <span class="admin-info-label">Address</span>
+                        <span class="admin-info-value">@Model.Owner.Address</span>
+                    </div>
+
+                    <div class="admin-info-row border-0">
+                        <span class="admin-info-label">Total Price</span>
+                        <span class="admin-info-value fw-bold text-dark">
+                            @Model.ProductsInOrder.Sum(x => x.Quantity * x.Product.Price) $
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="admin-card p-4">
+                    <h4 class="fw-bold mb-3">Ordered Products</h4>
+
+                    <div class="row g-4">
+                        @if (Model.ProductsInOrder != null && Model.ProductsInOrder.Any())
+                        {
+                            @foreach (var orderItem in Model.ProductsInOrder)
+                            {
+                                var item = orderItem.Product;
+
+                                <div class="col-md-6">
+                                    <div class="product-detail-card h-100">
+                                        <img src="@item.ProductImage" class="product-detail-img" alt="@item.ProductName" />
+
+                                        <div class="p-3">
+                                            <h5 class="fw-bold mb-2">@item.ProductName</h5>
+                                            <p class="text-muted small mb-2">@item.ProductDescription</p>
+
+                                            <div class="small mb-1">
+                                                <strong>Price:</strong> @item.Price $
+                                            </div>
+                                            <div class="small mb-1">
+                                                <strong>Quantity:</strong> @orderItem.Quantity
+                                            </div>
+                                            <div class="small">
+                                                <strong>Subtotal:</strong> @(orderItem.Quantity* item.Price) $
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-12">
+                                <p class="text-muted mb-0">No products found for this order.</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

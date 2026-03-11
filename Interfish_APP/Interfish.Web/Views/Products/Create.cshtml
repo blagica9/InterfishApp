@@ -1,0 +1,70 @@
+﻿@model Interfish.Domain.Domain.Product
+
+@{
+    ViewData["Title"] = "Create Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="custom-form-card">
+                    <div class="text-center mb-4">
+                        <h1 class="form-page-title">Create Product</h1>
+                        <p class="text-muted mb-0">
+                            Enter the product information below.
+                        </p>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProductName" class="form-label fw-semibold"></label>
+                            <input asp-for="ProductName" class="form-control custom-input" />
+                            <span asp-validation-for="ProductName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProductDescription" class="form-label fw-semibold"></label>
+                            <textarea asp-for="ProductDescription" class="form-control custom-input" rows="4"></textarea>
+                            <span asp-validation-for="ProductDescription" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProductImage" class="form-label fw-semibold"></label>
+                            <input asp-for="ProductImage" class="form-control custom-input" />
+                            <span asp-validation-for="ProductImage" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Price" class="form-label fw-semibold"></label>
+                                <input asp-for="Price" class="form-control custom-input" />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Rating" class="form-label fw-semibold"></label>
+                                <input asp-for="Rating" class="form-control custom-input" />
+                                <span asp-validation-for="Rating" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-3">
+                            <input type="submit" value="Create" class="btn btn-soft-blue w-100" />
+                            <a asp-action="Index" class="btn btn-light custom-cancel-btn w-100">Back to List</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

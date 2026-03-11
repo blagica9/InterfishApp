@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Interfish.Domain/Interfish.Domain.csproj" />
+  <Project Path="Interfish.Repository/Interfish.Repository.csproj" />
+  <Project Path="Interfish.Service/Interfish.Service.csproj" />
+  <Project Path="Interfish.Web/Interfish.Web.csproj" />
+</Solution>

@@ -1,0 +1,82 @@
+﻿@model List<InterfishAdmin.Web.Models.Order>
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<section class="admin-page py-4">
+    <div class="container">
+        <div class="admin-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+            <div>
+                <h1 class="admin-page-title mb-1">Orders</h1>
+                <p class="text-muted mb-0">View customer orders and generate invoices.</p>
+            </div>
+
+            <div>
+                <a asp-controller="Order" asp-action="ExportAllOrders" class="btn btn-success admin-action-btn">
+                    Export Orders
+                </a>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <div class="table-responsive">
+                <table class="table admin-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Customer Email</th>
+                            <th>Name</th>
+                            <th>Last Name</th>
+                            <th>Address</th>
+                            <th>Total Price</th>
+                            <th class="text-center">Details</th>
+                            <th class="text-center">Invoice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @for (int i = 0; i < Model.Count; i++)
+                            {
+                                var item = Model[i];
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>@item.Owner.UserName</td>
+                                    <td>@item.Owner.FirstName</td>
+                                    <td>@item.Owner.LastName</td>
+                                    <td>@item.Owner.Address</td>
+                                    <td class="fw-semibold text-dark">
+                                        @item.ProductsInOrder.Sum(x => x.Quantity * x.Product.Price) $
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-primary admin-table-btn">
+                                            View Order
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-action="CreateInvoice"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-outline-dark admin-table-btn">
+                                            Create Invoice
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    No orders available.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

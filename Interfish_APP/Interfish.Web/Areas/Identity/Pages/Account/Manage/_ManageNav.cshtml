@@ -1,0 +1,63 @@
+﻿@using Interfish.Domain.Identity
+@using Interfish.Web.Areas.Identity.Pages.Account.Manage
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+
+<ul class="manage-nav-menu">
+
+    <li>
+        <a class="manage-link @ManageNavPages.IndexNavClass(ViewContext)"
+           id="profile"
+           asp-page="./Index">
+            Profile
+        </a>
+    </li>
+
+    <li>
+        <a class="manage-link @ManageNavPages.EmailNavClass(ViewContext)"
+           id="email"
+           asp-page="./Email">
+            Email
+        </a>
+    </li>
+
+    <li>
+        <a class="manage-link @ManageNavPages.ChangePasswordNavClass(ViewContext)"
+           id="change-password"
+           asp-page="./ChangePassword">
+            Password
+        </a>
+    </li>
+
+    @if (hasExternalLogins)
+    {
+        <li>
+            <a class="manage-link @ManageNavPages.ExternalLoginsNavClass(ViewContext)"
+               id="external-login"
+               asp-page="./ExternalLogins">
+                External Logins
+            </a>
+        </li>
+    }
+
+    <li>
+        <a class="manage-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)"
+           id="two-factor"
+           asp-page="./TwoFactorAuthentication">
+            Two-Factor Authentication
+        </a>
+    </li>
+
+    <li>
+        <a class="manage-link @ManageNavPages.PersonalDataNavClass(ViewContext)"
+           id="personal-data"
+           asp-page="./PersonalData">
+            Personal Data
+        </a>
+    </li>
+
+</ul>

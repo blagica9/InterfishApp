@@ -1,0 +1,153 @@
+﻿@model List<Interfish.Domain.Domain.Product>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+
+<section class="hero-home">
+    <div class="container">
+        <div class="hero-box">
+            <h1>Welcome to Interfish</h1>
+            <p>
+                Discover quality fishing products, equipment, and essentials inspired by the calm beauty of lakes, boats, and the fishing lifestyle.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a asp-controller="Products" asp-action="Index" class="btn btn-soft-blue">Explore Products</a>
+                <a href="#about-interfish" class="btn btn-outline-light-custom">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="container">
+        <h2 class="text-center section-heading">Inspired by Nature and Fishing</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card info-card">
+                    <img src="~/images/lake-card.jpg" alt="Lake view" />
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold">Peaceful Lake Atmosphere</h5>
+                        <p class="text-muted mb-0">
+                            A calm and elegant design inspired by lakes, morning fishing, and natural outdoor beauty.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card info-card">
+                    <img src="~/images/boat-card.jpg" alt="Fishing boat" />
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold">Fishing Lifestyle</h5>
+                        <p class="text-muted mb-0">
+                            Interfish brings together products and inspiration for everyone who enjoys fishing and water life.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card info-card">
+                    <img src="~/images/fishing-card.jpg" alt="Fishing products" />
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold">Reliable Products</h5>
+                        <p class="text-muted mb-0">
+                            Browse items with a clean and modern shopping experience built for simplicity and comfort.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="info-section">
+    <div class="container">
+
+        <h2 class="text-center section-heading mb-4">
+            Smart Picks
+        </h2>
+
+        <p class="text-center text-muted mb-5">
+            Most popular products based on customer orders
+        </p>
+
+        <div class="row g-4">
+
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var product in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="card info-card h-100">
+
+                            <img src="@product.ProductImage"
+                                 alt="@product.ProductName"
+                                 style="height:260px; object-fit:cover;" />
+
+                            <div class="card-body p-4 d-flex flex-column">
+
+                                <h5 class="fw-bold">
+                                    @product.ProductName
+                                </h5>
+
+                                <p class="text-muted flex-grow-1">
+                                    @product.ProductDescription
+                                </p>
+
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+
+                                    <span class="fw-semibold">
+                                        @product.Price $
+                                    </span>
+
+                                    <a asp-controller="Products"
+                                       asp-action="Details"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-soft-blue btn-sm">
+                                        View
+                                    </a>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center text-muted">
+                    No popular products yet.
+                </div>
+            }
+
+        </div>
+    </div>
+</section>
+
+<section id="about-interfish" class="info-section">
+    <div class="container">
+        <div class="soft-section">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <img src="~/images/about-lake.jpg" alt="About Interfish" class="about-img" />
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="section-heading mb-3">About Interfish</h2>
+                    <p class="text-muted">
+                        Interfish is designed as a simple and elegant online store experience.
+                        The visual 
+                        is inspired by sky-blue tones, soft gray details, peaceful lakes, and the feeling of early morning fishing by the water.
+                    </p>
+                    <p class="text-muted">
+                        The goal is to create a modern .NET web application with a natural and professional appearance, while keeping the shopping flow easy and clean for the user.
+                    </p>
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-soft-blue mt-2">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
